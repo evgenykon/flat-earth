@@ -1,0 +1,12 @@
+---
+title: "\"True Level\" - curve."
+claim: "Carpenter · Argument #41"
+argument: |
+  «When astronomers claim that it is “necessary” to take “curvature into account” when building a canal, then, of course, this is done so that, according to their plan, it is possible to carry out an even cut of water. How blatantly they contradict themselves when they say that the curved surface of the Earth is the “true level!” What more could they want from a channel other than true quality? Since they contradict themselves on such an elementary point as this, it shows that the whole thing is a fallacy, and we have proof that the earth is not a sphere.»
+category: "Water"
+order: 1040
+---
+
+This argument is a variation on the theme “the water is always level.” The water level is a surface perpendicular to gravity, and on the planet it is directed towards its center. Therefore, the “horizontal” on Earth is spherical: the water is aligned along the geoid, and not along the table. On a flat disk, the oceans would simply flow toward the center.
+
+The key error in old experiments is atmospheric refraction: warm air over cold water bends the light beam downwards (correction ~1/6 of the apparent curvature), and it is this that “hides” the deflection. Modern laser experiments across large bodies of water and GPS leveling give the curvature exactly as calculated, and a ship going out to sea disappears behind the horizon, first with its hull, then with its masts.

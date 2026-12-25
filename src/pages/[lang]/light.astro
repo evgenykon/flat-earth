@@ -1,0 +1,76 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Accordion from '../../components/Accordion.astro';
+import { I18N, LANGS, switchHref, type Lang } from '../../i18n';
+
+export function getStaticPaths() {
+  return LANGS.map((lang) => ({ params: { lang } }));
+}
+
+const lang = Astro.params.lang as Lang;
+const t = I18N[lang];
+const base = import.meta.env.BASE_URL;
+const switchUrl = switchHref(Astro.url.pathname, lang);
+
+const entries = (
+  await getCollection(lang === 'ru' ? 'light' : 'enLight')
+).sort((a, b) => (a.data.order ?? 0) - (b.data.order ?? 0));
+
+const groups = t.themeOrder
+  .map((name) => ({
+    name,
+    items: entries.filter((e) => e.data.category === name),
+  }))
+  .filter((g) => g.items.length > 0);
+---
+
+<BaseLayout title={t.lightPageTitle} lang={t.htmlLang}>
+  <div class="min-h-screen bg-sand-100 text-sand-900">
+    <main class="mx-auto max-w-3xl px-6 py-14">
+      <header class="mb-10">
+        <div class="flex items-center justify-between">
+          <a href={`${base}${lang}/`} class="text-sm text-sand-600 hover:underline">{t.back}</a>
+          <a href={switchUrl} class="text-sm text-sand-600 underline hover:text-sand-900">
+            {t.switchTo}
+          </a>
+        </div>
+        <h1 class="mt-3 font-display text-3xl font-bold">{t.lightPageH1}</h1>
+        <p class="mt-2 text-sand-600">
+          {t.lightPageDesc}
+        </p>
+      </header>
+
+      <div class="flex flex-col gap-4">
+        {groups.map(async (group) => (
+          <section class="mt-12">
+            <h2 class="mb-4 border-b-2 border-sand-300 pb-2 font-display text-xl font-bold">
+              {group.name}
+            </h2>
+            <div class="flex flex-col gap-4">
+              {group.items.map(async (entry) => {
+                const { Content } = await render(entry);
+                return (
+                  <Accordion
+                    title={entry.data.title}
+                    claim={entry.data.claim}
+                    argument={entry.data.argument}
+                    counterTitle={t.counterTitle}
+                  >
+                    <Content />
+                  </Accordion>
+                );
+              })}
+            </div>
+          </section>
+        ))}
+      </div>
+
+      {entries.length === 0 && (
+        <p class="rounded-xl border border-sand-300 bg-sand-50 p-6 text-sand-600">
+          {t.lightEmpty} <code>src/content/{lang}/light/</code>.
+        </p>
+      )}
+    </main>
+  </div>
+</BaseLayout>

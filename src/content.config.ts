@@ -10,14 +10,15 @@ const argumentsSchema = z.object({
   order: z.number().optional(),
 });
 
-const light = defineCollection({
-  loader: glob({ pattern: '**/*.md', base: './src/content/light' }),
-  schema: argumentsSchema,
-});
+const makeCollection = (base: string) =>
+  defineCollection({
+    loader: glob({ pattern: '**/*.md', base }),
+    schema: argumentsSchema,
+  });
 
-const dark = defineCollection({
-  loader: glob({ pattern: '**/*.md', base: './src/content/dark' }),
-  schema: argumentsSchema,
-});
+const light = makeCollection('./src/content/ru/light');
+const dark = makeCollection('./src/content/ru/dark');
+const enLight = makeCollection('./src/content/en/light');
+const enDark = makeCollection('./src/content/en/dark');
 
-export const collections = { light, dark };
+export const collections = { light, dark, enLight, enDark };

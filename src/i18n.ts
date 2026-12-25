@@ -1,0 +1,101 @@
+export type Lang = 'ru' | 'en';
+export const LANGS: Lang[] = ['ru', 'en'];
+
+export const I18N = {
+  ru: {
+    htmlLang: 'ru',
+    switchTo: 'English',
+    siteTitle: 'Плоская Земля: доводы и контр-доводы',
+    h1: 'Плоская Земля',
+    subtitle: 'Архив доводов и контр-доводов',
+    lightTitle: 'Светлая сторона',
+    lightDesc: 'Доводы плоскоземельщиков - и научные контр-аргументы к каждому из них.',
+    darkTitle: 'Тёмная сторона',
+    darkDesc: 'Аргументы против научных доводов - и ответы на них, если захотите.',
+    open: 'Открыть →',
+    footerPrefix: 'Новые доводы и контр-аргументы добавляются как Markdown-файлы. Можете кидать',
+    footerLink: 'Pull Request',
+    footerSuffix: 'со своими примерами.',
+    lightPageTitle: 'Светлая сторона — Плоская Земля',
+    lightPageH1: 'Светлая сторона',
+    lightPageDesc:
+      'Доводы плоскоземельщиков из книг. Разверните блок — увидите цитату и научное опровержение.',
+    lightEmpty: 'Пока нет аргументов. Добавьте Markdown-файл в',
+    darkPageTitle: 'Тёмная сторона — Плоская Земля',
+    darkPageH1: 'Тёмная сторона',
+    darkPageDesc: 'Аргументы плоскоземельщиков против научных доводов.',
+    darkEmpty: 'Пока нет аргументов. Добавьте Markdown-файл в',
+    back: '← На главную',
+    counterTitle: 'Что на это говорит наука?',
+    darkCounterTitle: 'Что на это возражает наука?',
+    themeOrder: [
+      'Вода',
+      'Горизонт',
+      'Вращение',
+      'Гравитация',
+      'Космос',
+      'Навигация',
+      'Полюса и Антарктида',
+      'Затмения',
+      'Приливы',
+      'Звёзды',
+      'Фазы Луны',
+      'Солнце и Луна',
+      'Солнце и сезоны',
+      'Писание',
+      'Прочее',
+    ],
+  },
+  en: {
+    htmlLang: 'en',
+    switchTo: 'Русский',
+    siteTitle: 'Flat Earth: arguments and counter-arguments',
+    h1: 'Flat Earth',
+    subtitle: 'Archive of arguments and counter-arguments',
+    lightTitle: 'The Light Side',
+    lightDesc: "Flat-earthers' claims - and scientific counter-arguments to each of them.",
+    darkTitle: 'The Dark Side',
+    darkDesc: 'Attacks on scientific claims - and answers to them, if you want them.',
+    open: 'Open →',
+    footerPrefix: 'New arguments and counter-arguments are added as Markdown files. Feel free to submit a',
+    footerLink: 'Pull Request',
+    footerSuffix: 'with your examples.',
+    lightPageTitle: 'The Light Side — Flat Earth',
+    lightPageH1: 'The Light Side',
+    lightPageDesc:
+      'Flat-earther claims from the books. Expand a block to see the quote and the scientific rebuttal.',
+    lightEmpty: 'No arguments yet. Add a Markdown file to',
+    darkPageTitle: 'The Dark Side — Flat Earth',
+    darkPageH1: 'The Dark Side',
+    darkPageDesc: "Flat-earthers' attacks on scientific claims.",
+    darkEmpty: 'No arguments yet. Add a Markdown file to',
+    back: '← Home',
+    counterTitle: 'What does science say about this?',
+    darkCounterTitle: 'What does science object to this?',
+    themeOrder: [
+      'Water',
+      'Horizon',
+      'Rotation',
+      'Gravity',
+      'Space',
+      'Navigation',
+      'Poles and Antarctica',
+      'Eclipses',
+      'Tides',
+      'Stars',
+      'Moon Phases',
+      'Sun and Moon',
+      'Sun and Seasons',
+      'Scripture',
+      'Other',
+    ],
+  },
+} as const;
+
+export function otherLang(lang: Lang): Lang {
+  return lang === 'ru' ? 'en' : 'ru';
+}
+
+export function switchHref(pathname: string, lang: Lang): string {
+  return pathname.replace(`/${lang}/`, `/${otherLang(lang)}/`);
+}

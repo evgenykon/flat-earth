@@ -1,6 +1,6 @@
 import { readFileSync, writeFileSync } from 'fs';
 
-const OUT = '/Users/evgenykon/Projects/flat-earth/src/content/dark';
+const OUT = '/Users/evgenykon/Projects/flat-earth/src/content/ru/dark';
 const TMP = '/tmp/flatearth';
 
 const read = (p) => readFileSync(p, 'utf8');

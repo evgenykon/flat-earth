@@ -1,6 +1,6 @@
 import { readdirSync, readFileSync, writeFileSync } from 'fs';
 
-const DIR = '/Users/evgenykon/Projects/flat-earth/src/content/dark';
+const DIR = '/Users/evgenykon/Projects/flat-earth/src/content/ru/dark';
 
 function latinRatio(s) {
   const letters = s.replace(/[^A-Za-z]/g, '');

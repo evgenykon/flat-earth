@@ -1,0 +1,15 @@
+---
+title: "From above, the horizon descends - The earth is not a plane - Carpenter · Argument No. 89"
+claim: "Glowing objects."
+thesis: "The Earth is a sphere with a radius of ~6371 km, so the horizon drops with height, and at high altitudes (airplane, stratospheric balloon, ISS) curvature is visible. From the surface, the curvature is invisible, because it is only 8 cm per kilometer."
+argument: |
+  «It is well known that the law governing the apparent decrease in the size of objects as we move away from them (or when they leave us) is very different in luminous bodies from what occurs in non-luminous bodies. Pass the light of a small lamp in a rowing boat on a dark night, and it will appear as much to you at a distance of a mile as at a close distance. Proctor says, speaking of the Sun: “its apparent size does not change” - neither far nor near. And then he forgets about this fact! Mr. Proctor subsequently tells us that if a traveler went so far south that the North Star appeared on the horizon, "the Sun would therefore appear much larger"—if the Earth were flat! Therefore, he argues, “the path traveled could not be straight,” but was tortuous. And since to raise as an objection to standing in the way of a flat Earth the non-appearance of a thing whose appearance was never known at all is nothing more than a common scientific deception, it follows that if what appears to be a deception was not an accident, it was the only course open to the objector - to deceive. (Mr. Proctor, in a letter to the English Mechanic, dated October 20, 1871, boasts of having converted a recent convert to Zetetic philosophy, telling him that all his arguments were very good, but that "it seems that [mark the language!] the sun must look nine times larger in summer." ass.”) So: deception or not deception on the part of the objector, the objection is a fake, a fraud, there is no real objection at all; and it follows that a system which does not purge itself of these things is a rotten system, and a system which its defenders, led by Mr. Proctor, would crush if they could find a weapon to use - the zetetic philosophy of "Parallax" - is doomed to live! This is proof that the Earth is not a sphere.»
+
+  — William Carpenter, One Hundred Proofs That the Earth Is Not a Globe (1885), Argument No. 89
+category: "Horizon"
+order: 188
+---
+
+“Smooth horizon” is a consequence of scale and optics. The curvature of the Earth is 8 cm per kilometer: from a human height, the horizon is ~4.7 km, and the “subsidence” is a fraction of a degree that the eye cannot distinguish. The horizon at eye level is precisely a consequence of sphericity: you look along the tangent to the sphere, and the surface goes down from it.
+
+Amateur photographs from balloons and drones are made with wide-angle optics, which bend straight lines and straighten the horizon. The same shooting with a telephoto lens without distortion shows the bend; from orbit - from the ISS and satellites of JAXA, ESA, Roscosmos - the curvature is always visible and has been recorded thousands of times.

@@ -1,7 +1,7 @@
 import { readdirSync, readFileSync, writeFileSync } from 'fs';
 
-const DARK = '/Users/evgenykon/Projects/flat-earth/src/content/dark';
-const LIGHT = '/Users/evgenykon/Projects/flat-earth/src/content/light';
+const DARK = '/Users/evgenykon/Projects/flat-earth/src/content/ru/dark';
+const LIGHT = '/Users/evgenykon/Projects/flat-earth/src/content/ru/light';
 
 function parseFile(content) {
   const lines = content.split('\n');

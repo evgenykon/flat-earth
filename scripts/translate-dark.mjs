@@ -1,6 +1,6 @@
 import { readdirSync, readFileSync, writeFileSync } from 'fs';
 
-const DIR = '/Users/evgenykon/Projects/flat-earth/src/content/dark';
+const DIR = '/Users/evgenykon/Projects/flat-earth/src/content/ru/dark';
 const filter = process.argv[2] || 'all';
 const CONCURRENCY = 6;
 
