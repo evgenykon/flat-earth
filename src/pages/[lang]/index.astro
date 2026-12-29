@@ -1,4 +1,5 @@
 ---
+import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { I18N, LANGS, switchHref, type Lang } from '../../i18n';
 
@@ -10,90 +11,108 @@ const lang = Astro.params.lang as Lang;
 const t = I18N[lang];
 const base = import.meta.env.BASE_URL;
 const switchUrl = switchHref(Astro.url.pathname, lang);
+
+const lightCount = (await getCollection(lang === 'ru' ? 'light' : 'enLight')).length;
+const darkCount = (await getCollection(lang === 'ru' ? 'dark' : 'enDark')).length;
+const total = lightCount + darkCount;
 ---
 
 <BaseLayout title={t.siteTitle} lang={t.htmlLang}>
-  <main class="mx-auto max-w-3xl px-6 py-16">
-    <div class="mb-4 text-right text-sm">
-      <a href={switchUrl} class="text-sand-600 underline hover:text-sand-900">
-        {t.switchTo}
-      </a>
+  <main class="mx-auto max-w-5xl px-4 py-6 sm:px-6 sm:py-10">
+    <!-- верхняя служебная строка -->
+    <div class="flex items-center justify-between">
+      <span class="kicker">{t.kicker}</span>
+      <span class="mono flex items-center gap-3">
+        <span class="text-muted">{t.htmlLang.toUpperCase()} / {lang === 'ru' ? 'EN' : 'RU'}</span>
+        <a href={switchUrl} class="ul-link">{t.switchTo}</a>
+      </span>
     </div>
-    <header
-      class="relative overflow-hidden rounded-3xl border border-sand-300 bg-gradient-to-b from-sand-100 to-sand-200 px-6 py-16 text-center shadow-sm"
-    >
-      <div
-        class="pointer-events-none absolute -left-24 -top-24 h-72 w-72 rounded-full border-2 border-dashed border-sand-400/60"
-        aria-hidden="true"
-      ></div>
-      <div
-        class="pointer-events-none absolute -left-10 -top-10 h-40 w-40 rounded-full bg-sand-300/60"
-        aria-hidden="true"
-      ></div>
-      <div
-        class="pointer-events-none absolute -right-20 -bottom-20 h-80 w-80 rounded-full border-2 border-dashed border-sand-400/50"
-        aria-hidden="true"
-      ></div>
-      <div
-        class="pointer-events-none absolute right-8 top-8 h-14 w-14 rounded-full bg-gradient-to-br from-clay-300 to-clay-500 opacity-90 shadow-lg"
-        aria-hidden="true"
-      ></div>
-      <div
-        class="pointer-events-none absolute bottom-12 right-24 h-9 w-9 rounded-full bg-sand-400/70"
-        aria-hidden="true"
-      ></div>
-      <div
-        class="pointer-events-none absolute bottom-10 left-10 h-12 w-12 rounded-full border border-sand-500/40"
-        aria-hidden="true"
-      ></div>
 
-      <div class="relative">
-        <h1 class="font-display text-5xl font-bold tracking-tight text-sand-900 sm:text-6xl">
-          {t.h1}
-        </h1>
-        <p class="mt-4 font-display text-xl text-sand-700 sm:text-2xl">
-          {t.subtitle}
-        </p>
+    <!-- титульный блок -->
+    <header class="mt-4">
+      <div class="rule-ink flex items-baseline justify-between pt-2 text-muted">
+        <span class="mono">{t.plateNote}</span>
+        <span class="mono">SCALE 1:1</span>
       </div>
+      <div class="mt-6 grid gap-6 sm:grid-cols-[1fr_auto] sm:items-end">
+        <div>
+          <h1 class="condensed text-[2.9rem] leading-[0.9] sm:text-7xl">
+            {t.h1}
+          </h1>
+          <p class="serif mt-4 max-w-xl text-base text-ink-2 sm:text-lg">
+            {t.subtitle}
+          </p>
+        </div>
+        <dl class="mono hidden shrink-0 grid-cols-[auto_auto] gap-x-6 gap-y-1 text-muted sm:grid">
+          <dt>LIGHT</dt>
+          <dd class="text-right text-ink">{lightCount}</dd>
+          <dt>DARK</dt>
+          <dd class="text-right text-ink">{darkCount}</dd>
+          <dt>TOTAL</dt>
+          <dd class="text-right text-ink">{total}</dd>
+        </dl>
+      </div>
+      <span class="tick-rule mt-7"></span>
     </header>
 
-    <div class="mt-12 grid gap-6 sm:grid-cols-2">
-      <a
-        href={`${base}${lang}/light/`}
-        class="group rounded-2xl border border-sand-300 bg-sand-100 p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-lg"
-      >
-        <span class="text-3xl" aria-hidden="true">☀️</span>
-        <h2 class="mt-3 font-display text-2xl font-bold text-sand-900">{t.lightTitle}</h2>
-        <p class="mt-2 text-sm text-sand-700">
-          {t.lightDesc}
-        </p>
-        <span class="mt-4 inline-block text-sm font-semibold text-clay-500 group-hover:underline">
-          {t.open}
-        </span>
+    <!-- две стороны -->
+    <div class="mt-8 grid gap-6 sm:grid-cols-2">
+      <a href={`${base}${lang}/light/`} class="panel group flex flex-col hover:shadow-[5px_5px_0_rgba(27,38,50,0.2)]">
+        <div class="panel-bar">
+          <span class="leds" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span>№ {t.lightBadge} · {t.lightTitle}</span>
+          <span class="right">{lightCount}</span>
+        </div>
+        <div class="flex flex-1 flex-col p-5">
+          <div class="flex items-baseline gap-3">
+            <span class="badge">{t.lightBadge}</span>
+            <h2 class="condensed text-2xl sm:text-3xl">{t.lightTitle}</h2>
+          </div>
+          <p class="mt-3 text-sm leading-relaxed text-ink-2">
+            {t.lightDesc}
+          </p>
+          <span class="mono mt-6 inline-block self-start border-b border-ink pb-0.5 group-hover:border-teal group-hover:text-teal">
+            {t.open}
+          </span>
+        </div>
       </a>
 
-      <a
-        href={`${base}${lang}/dark/`}
-        class="group rounded-2xl border border-sand-700 bg-sand-900 p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-lg"
-      >
-        <span class="text-3xl" aria-hidden="true">🌑</span>
-        <h2 class="mt-3 font-display text-2xl font-bold text-sand-100">{t.darkTitle}</h2>
-        <p class="mt-2 text-sm text-sand-400">
-          {t.darkDesc}
-        </p>
-        <span class="mt-4 inline-block text-sm font-semibold text-clay-300 group-hover:underline">
-          {t.open}
-        </span>
+      <a href={`${base}${lang}/dark/`} class="panel dark group flex flex-col border-night-text/70 bg-night text-night-text hover:shadow-[5px_5px_0_rgba(0,0,0,0.35)]">
+        <div class="panel-bar on-dark">
+          <span class="leds" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span>№ {t.darkBadge} · {t.darkTitle}</span>
+          <span class="right">{darkCount}</span>
+        </div>
+        <div class="flex flex-1 flex-col p-5">
+          <div class="flex items-baseline gap-3">
+            <span class="badge">{t.darkBadge}</span>
+            <h2 class="condensed text-2xl sm:text-3xl">{t.darkTitle}</h2>
+          </div>
+          <p class="mt-3 text-sm leading-relaxed text-night-text/80">
+            {t.darkDesc}
+          </p>
+          <span class="mono mt-6 inline-block self-start border-b border-night-text pb-0.5 group-hover:border-teal-2 group-hover:text-teal-2">
+            {t.open}
+          </span>
+        </div>
       </a>
     </div>
 
-    <footer class="mt-16 border-t border-sand-300 pt-6 text-center text-xs text-sand-500">
-      {t.footerPrefix}
-      <a
-        href="https://github.com/evgenykon/flat-earth"
-        class="ml-1 underline hover:text-sand-700"
-        >{t.footerLink}</a
-      ><span class="ml-1">{t.footerSuffix}</span>
+    <!-- подвал: цепочка действий -->
+    <footer class="mt-10">
+      <span class="tick-rule"></span>
+      <div class="mt-3 flex flex-col gap-2 text-muted sm:flex-row sm:items-baseline sm:justify-between">
+        <span class="mono">CLAIM → CHECK → COUNTER → DECIDE</span>
+        <span class="text-xs">
+          {t.footerPrefix}
+          <a
+            href="https://github.com/evgenykon/flat-earth"
+            class="ul-link font-mono text-[0.68rem] tracking-[0.1em] uppercase text-ink"
+            >{t.footerLink}</a
+          >.
+        </span>
+        <span class="mono">v1.0</span>
+      </div>
     </footer>
   </main>
 </BaseLayout>

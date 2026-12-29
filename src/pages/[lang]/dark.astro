@@ -19,23 +19,40 @@ const entries = (
 ---
 
 <BaseLayout title={t.darkPageTitle} lang={t.htmlLang}>
-  <div class="dark min-h-screen bg-sand-950 text-sand-200">
-    <main class="mx-auto max-w-3xl px-6 py-14">
-      <header class="mb-10">
-        <div class="flex items-center justify-between">
-          <a href={`${base}${lang}/`} class="text-sm text-sand-400 hover:underline">{t.back}</a>
-          <a href={switchUrl} class="text-sm text-sand-400 underline hover:text-sand-100">
-            {t.switchTo}
-          </a>
+  <div class="dark dark-surface min-h-screen">
+    <main class="mx-auto max-w-4xl px-4 py-6 sm:px-6 sm:py-10">
+      <!-- служебная строка -->
+      <div class="flex items-center justify-between">
+        <a href={`${base}${lang}/`} class="mono ul-link text-night-muted">{t.back}</a>
+        <span class="mono flex items-center gap-3">
+          <span class="text-night-muted">{t.htmlLang.toUpperCase()}</span>
+          <a href={switchUrl} class="ul-link">{t.switchTo}</a>
+        </span>
+      </div>
+
+      <!-- заголовок -->
+      <header class="mt-4">
+        <div class="rule-ink pt-2">
+          <span class="kicker">{t.plateNote}</span>
         </div>
-        <h1 class="mt-3 font-display text-3xl font-bold text-sand-100">{t.darkPageH1}</h1>
-        <p class="mt-2 text-sand-400">
-          {t.darkPageDesc}
-        </p>
+        <div class="mt-5 flex items-start gap-4">
+          <span class="badge mt-1">{t.darkBadge}</span>
+          <div>
+            <h1 class="condensed text-4xl sm:text-5xl">{t.darkPageH1}</h1>
+            <p class="serif mt-2 max-w-2xl text-[0.98rem] text-night-text/85">
+              {t.darkPageDesc}
+            </p>
+          </div>
+        </div>
+        <div class="mt-4 flex items-center gap-4 text-night-muted">
+          <span class="mono">{entries.length} {t.entriesWord}</span>
+          <span class="tick-rule flex-1"></span>
+        </div>
       </header>
 
-      <div id="dark-arguments" class="flex flex-col gap-4">
-        {entries.map(async (entry) => {
+      <!-- записи -->
+      <div id="dark-arguments" class="mt-5 flex flex-col gap-2">
+        {entries.map(async (entry, i) => {
           const { Content } = await render(entry);
           return (
             <Accordion
@@ -43,8 +60,10 @@ const entries = (
               claim={entry.data.claim}
               argument={entry.data.argument}
               thesis={entry.data.thesis}
+              thesisStamp={t.thesisStamp}
               counterTitle={t.darkCounterTitle}
               hideCounter
+              index={i + 1}
             >
               <Content />
             </Accordion>
@@ -53,10 +72,18 @@ const entries = (
       </div>
 
       {entries.length === 0 && (
-        <p class="rounded-xl border border-sand-700 bg-sand-900 p-6 text-sand-400">
+        <p class="panel mt-8 p-6 text-sm text-night-muted">
           {t.darkEmpty} <code>src/content/{lang}/dark/</code>.
         </p>
       )}
+
+      <footer class="mt-10">
+        <span class="tick-rule"></span>
+        <div class="mt-3 flex items-center justify-between text-night-muted">
+          <span class="mono">ATTACK → CHECK → COUNTER</span>
+          <a href="https://github.com/evgenykon/flat-earth" class="ul-link mono">{t.footerLink}</a>
+        </div>
+      </footer>
     </main>
   </div>
 </BaseLayout>
