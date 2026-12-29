@@ -57,7 +57,7 @@ const total = lightCount + darkCount;
 
     <!-- две стороны -->
     <div class="mt-8 grid gap-6 sm:grid-cols-2">
-      <a href={`${base}${lang}/light/`} class="panel group flex flex-col hover:shadow-[5px_5px_0_rgba(27,38,50,0.2)]">
+      <a href={`${base}${lang}/light/`} class="panel group flex flex-col">
         <div class="panel-bar">
           <span class="leds" aria-hidden="true"><i></i><i></i><i></i></span>
           <span>№ {t.lightBadge} · {t.lightTitle}</span>
@@ -77,7 +77,7 @@ const total = lightCount + darkCount;
         </div>
       </a>
 
-      <a href={`${base}${lang}/dark/`} class="panel dark group flex flex-col border-night-text/70 bg-night text-night-text hover:shadow-[5px_5px_0_rgba(0,0,0,0.35)]">
+      <a href={`${base}${lang}/dark/`} class="panel on-dark dark group flex flex-col">
         <div class="panel-bar on-dark">
           <span class="leds" aria-hidden="true"><i></i><i></i><i></i></span>
           <span>№ {t.darkBadge} · {t.darkTitle}</span>

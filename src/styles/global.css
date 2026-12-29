@@ -118,6 +118,22 @@ body {
   border: 1.5px solid var(--color-ink);
   background: color-mix(in srgb, var(--color-paper) 88%, transparent);
   box-shadow: 3px 3px 0 rgba(27, 38, 50, 0.14);
+  transition: box-shadow 0.15s ease;
+}
+
+.panel:hover {
+  box-shadow: 5px 5px 0 rgba(27, 38, 50, 0.22);
+}
+
+.panel.on-dark {
+  border-color: var(--color-night-text);
+  background: var(--color-night);
+  color: var(--color-night-text);
+  box-shadow: 3px 3px 0 rgba(0, 0, 0, 0.35);
+}
+
+.panel.on-dark:hover {
+  box-shadow: 5px 5px 0 rgba(0, 0, 0, 0.45);
 }
 
 .panel-bar {
